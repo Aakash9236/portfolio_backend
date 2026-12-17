@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: aakash-portfolio-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GITHUB_USERNAME
+        value: Aakash9236
+      - key: CORS_ORIGIN
+        sync: false
