@@ -11,6 +11,14 @@ export const publicRouter = Router();
 let githubCache: { data: unknown; expiresAt: number } | null = null;
 
 const repoDescriptionOverrides: Record<string, string> = {
+  portfolio_frontend:
+    'Interactive software engineering portfolio built with React 18, TypeScript, Tailwind CSS, Framer Motion, GSAP, Lenis & Three.js.',
+  portfolio_backend:
+    'Express and TypeScript REST API powering the portfolio with Prisma ORM, PostgreSQL + JSON fallback & cached GitHub telemetry.',
+  AVBrothers_Frontend:
+    'AV Brothers clothing e-commerce Next.js 15 Customer Storefront & Admin web apps with shared @av/ui & Zod validation.',
+  AVBrothers_Backend:
+    'AV Brothers NestJS 10 REST API, Prisma ORM, PostgreSQL & BullMQ background job worker powering the e-commerce platform.',
   ShiftEase_Vendor:
     'Multi-role Flutter operations app (Provider, Driver, Worker & Admin) for ShiftEase using BLoC, Dio, GoRouter & Socket.IO.',
   ShiftEase_Customer:
@@ -188,9 +196,65 @@ publicRouter.get('/github', async (_req, res) => {
       .sort((a, b) => b.count - a.count)
       .slice(0, 6);
 
-    const pinnedRepos = [...nonForkRepos]
-      .sort((a, b) => b.stargazers_count - a.stargazers_count || b.forks_count - a.forks_count)
-      .slice(0, 4);
+    const byName = new Map(nonForkRepos.map((r) => [r.name, r]));
+    const avBase = byName.get('AVBrothers');
+    const pf = byName.get('portfolio_frontend');
+    const pb = byName.get('portfolio_backend');
+
+    const pinnedRepos = [
+      {
+        id: pf?.id ?? 101,
+        name: 'portfolio_frontend',
+        full_name: pf?.full_name ?? `${username}/portfolio_frontend`,
+        description: repoDescriptionOverrides.portfolio_frontend,
+        html_url: pf?.html_url ?? `https://github.com/${username}/portfolio_frontend`,
+        homepage: pf?.homepage ?? null,
+        language: pf?.language ?? 'TypeScript',
+        stargazers_count: pf?.stargazers_count ?? 0,
+        forks_count: pf?.forks_count ?? 0,
+        updated_at: pf?.updated_at ?? new Date().toISOString(),
+        fork: false,
+      },
+      {
+        id: pb?.id ?? 102,
+        name: 'portfolio_backend',
+        full_name: pb?.full_name ?? `${username}/portfolio_backend`,
+        description: repoDescriptionOverrides.portfolio_backend,
+        html_url: pb?.html_url ?? `https://github.com/${username}/portfolio_backend`,
+        homepage: pb?.homepage ?? null,
+        language: pb?.language ?? 'TypeScript',
+        stargazers_count: pb?.stargazers_count ?? 0,
+        forks_count: pb?.forks_count ?? 0,
+        updated_at: pb?.updated_at ?? new Date().toISOString(),
+        fork: false,
+      },
+      {
+        id: 103,
+        name: 'AVBrothers_Frontend',
+        full_name: `${username}/AVBrothers`,
+        description: repoDescriptionOverrides.AVBrothers_Frontend,
+        html_url: `https://github.com/${username}/AVBrothers/tree/main/apps/storefront`,
+        homepage: null,
+        language: 'TypeScript',
+        stargazers_count: avBase?.stargazers_count ?? 0,
+        forks_count: avBase?.forks_count ?? 0,
+        updated_at: avBase?.updated_at ?? new Date().toISOString(),
+        fork: false,
+      },
+      {
+        id: 104,
+        name: 'AVBrothers_Backend',
+        full_name: `${username}/AVBrothers`,
+        description: repoDescriptionOverrides.AVBrothers_Backend,
+        html_url: `https://github.com/${username}/AVBrothers/tree/main/apps/backend`,
+        homepage: null,
+        language: 'TypeScript',
+        stargazers_count: avBase?.stargazers_count ?? 0,
+        forks_count: avBase?.forks_count ?? 0,
+        updated_at: avBase?.updated_at ?? new Date().toISOString(),
+        fork: false,
+      },
+    ];
 
     const latestRepos = [...nonForkRepos]
       .sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime())
