@@ -731,6 +731,99 @@
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
       "id": "evt-1797446759083-86nf",
       "createdAt": "2026-12-16T18:45:59.083Z"
+    },
+    {
+      "type": "pageview",
+      "path": "/",
+      "target": "portfolio_home",
+      "referrer": "http://localhost:5173/",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "id": "evt-1798146134144-ngkt",
+      "createdAt": "2026-12-24T21:02:14.144Z"
+    },
+    {
+      "type": "pageview",
+      "path": "/",
+      "target": "portfolio_home",
+      "referrer": "http://localhost:5173/",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "id": "evt-1798146134299-6zot",
+      "createdAt": "2026-12-24T21:02:14.299Z"
+    },
+    {
+      "type": "pageview",
+      "path": "/",
+      "target": "portfolio_home",
+      "referrer": "http://localhost:5173/",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "id": "evt-1798146307694-xb8s",
+      "createdAt": "2026-12-24T21:05:07.694Z"
+    },
+    {
+      "type": "pageview",
+      "path": "/",
+      "target": "portfolio_home",
+      "referrer": "http://localhost:5173/",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "id": "evt-1798146307716-pzds",
+      "createdAt": "2026-12-24T21:05:07.716Z"
+    },
+    {
+      "type": "pageview",
+      "path": "/",
+      "target": "portfolio_home",
+      "referrer": "http://localhost:5173/",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "id": "evt-1798146447194-vm1m",
+      "createdAt": "2026-12-24T21:07:27.194Z"
+    },
+    {
+      "type": "pageview",
+      "path": "/",
+      "target": "portfolio_home",
+      "referrer": "http://localhost:5173/",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "id": "evt-1798146671286-w3w7",
+      "createdAt": "2026-12-24T21:11:11.286Z"
+    },
+    {
+      "type": "pageview",
+      "path": "/",
+      "target": "portfolio_home",
+      "referrer": "http://localhost:5173/",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "id": "evt-1798146671315-p7og",
+      "createdAt": "2026-12-24T21:11:11.315Z"
+    },
+    {
+      "type": "pageview",
+      "path": "/",
+      "target": "portfolio_home",
+      "referrer": "http://localhost:5173/",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "id": "evt-1798146864626-p9uy",
+      "createdAt": "2026-12-24T21:14:24.626Z"
+    },
+    {
+      "type": "pageview",
+      "path": "/",
+      "target": "portfolio_home",
+      "referrer": "http://localhost:5173/",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "id": "evt-1798146912120-p221",
+      "createdAt": "2026-12-24T21:15:12.120Z"
+    },
+    {
+      "type": "pageview",
+      "path": "/",
+      "target": "portfolio_home",
+      "referrer": "http://localhost:5173/",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "id": "evt-1798146912138-0dmb",
+      "createdAt": "2026-12-24T21:15:12.138Z"
     }
+  ],
+  "uniqueVisitors": [
+    "37cef31499a616e897c701e57c538356"
   ]
 }
