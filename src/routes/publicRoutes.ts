@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import { Router } from 'express';
@@ -130,6 +131,30 @@ publicRouter.post('/analytics/track', async (req, res) => {
     userAgent: req.get('user-agent') || null,
   });
   res.status(202).json({ ok: true });
+});
+
+const visitorSchema = z.object({
+  visitorId: z.string().trim().min(8).max(120).optional(),
+});
+
+publicRouter.get('/visitors', async (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const count = await repo.getUniqueVisitorsCount();
+  res.json({ count });
+});
+
+publicRouter.post('/visitors/visit', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const parsed = visitorSchema.safeParse(req.body || {});
+  const clientId = parsed.success ? parsed.data.visitorId : undefined;
+
+  const rawKey = clientId
+    ? `client:${clientId}`
+    : `fp:${req.ip || 'unknown'}|${req.get('user-agent') || 'unknown'}`;
+  const visitorHash = crypto.createHash('sha256').update(rawKey).digest('hex').slice(0, 32);
+
+  const result = await repo.registerUniqueVisitor(visitorHash);
+  res.json(result);
 });
 
 publicRouter.get('/github', async (_req, res) => {

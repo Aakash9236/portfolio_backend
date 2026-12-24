@@ -23,6 +23,7 @@ interface FallbackStore {
   resume: ResumeRecord;
   contacts: ContactRecord[];
   analytics: AnalyticsRecord[];
+  uniqueVisitors?: string[];
 }
 
 const STORE_PATH = path.resolve(process.cwd(), 'data', 'store.json');
@@ -159,6 +160,7 @@ class PortfolioRepository {
     try {
       const raw = await fs.readFile(STORE_PATH, 'utf-8');
       this.store = JSON.parse(raw) as FallbackStore;
+      this.store.uniqueVisitors ??= [];
     } catch {
       const passwordHash = await bcrypt.hash(adminPassword, 10);
       this.store = {
@@ -184,6 +186,7 @@ class PortfolioRepository {
             createdAt: new Date().toISOString(),
           },
         ],
+        uniqueVisitors: [],
       };
       await this.persistLocalStore();
     }
@@ -605,6 +608,50 @@ class PortfolioRepository {
       topTargets,
       recentEvents: events.slice(0, 20),
     };
+  }
+
+  async getUniqueVisitorsCount(): Promise<number> {
+    if (this.mode === 'postgresql' && this.prisma) {
+      const rows = await this.prisma.analyticsEvent.findMany({
+        where: { type: 'unique_visitor' },
+        distinct: ['target'],
+        select: { target: true },
+      });
+      return rows.length;
+    }
+    return this.store?.uniqueVisitors?.length ?? 0;
+  }
+
+  async registerUniqueVisitor(visitorKey: string): Promise<{ count: number; isNew: boolean }> {
+    if (this.mode === 'postgresql' && this.prisma) {
+      const existing = await this.prisma.analyticsEvent.findFirst({
+        where: { type: 'unique_visitor', target: visitorKey },
+        select: { id: true },
+      });
+      if (!existing) {
+        await this.prisma.analyticsEvent.create({
+          data: {
+            type: 'unique_visitor',
+            path: '/',
+            target: visitorKey,
+          },
+        });
+      }
+      const count = await this.getUniqueVisitorsCount();
+      return { count, isNew: !existing };
+    }
+
+    if (this.store) {
+      this.store.uniqueVisitors ??= [];
+      const isNew = !this.store.uniqueVisitors.includes(visitorKey);
+      if (isNew) {
+        this.store.uniqueVisitors.push(visitorKey);
+        await this.persistLocalStore();
+      }
+      return { count: this.store.uniqueVisitors.length, isNew };
+    }
+
+    return { count: 0, isNew: false };
   }
 }
 
